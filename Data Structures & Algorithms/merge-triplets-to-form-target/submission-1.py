@@ -1,0 +1,25 @@
+class Solution:
+    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:
+        
+        good = set()
+
+        for tri in triplets:
+            skip = False
+            for i, v in enumerate(tri):
+                if v > target[i]:
+                    skip = True
+                    break
+            if skip: continue
+            
+            for i, v in enumerate(tri):
+                if v == target[i]: 
+                    good.add(i)
+
+        
+
+        return len(good) == 3
+
+                
+                
+
+        
